@@ -1,0 +1,29 @@
+services:
+  web:
+    image: node:22-alpine
+    working_dir: /app
+    command: ["sh", "-ec", "npm install --no-audit --no-fund && exec npm run dev"]
+    ports:
+      - "3000:3000"
+    environment:
+      - CI=true
+      # sandbox preview passthrough (empty/unset outside the sandbox)
+      - BASE44_PREVIEW_MODE
+      - BASE44_PUBLIC_HOST_SUFFIX
+      - BASE44_SANDBOX_HOST_DOMAIN
+      - __VITE_ADDITIONAL_SERVER_ALLOWED_HOSTS
+      # bind mounts on the sandbox host don't emit inotify events reliably
+      - CHOKIDAR_USEPOLLING=true
+    volumes:
+      - ./:/app
+      - velora_node_modules:/app/node_modules
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:3000/ >/dev/null 2>&1 || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 8
+      start_period: 120s
+    restart: on-failure
+
+volumes:
+  velora_node_modules:

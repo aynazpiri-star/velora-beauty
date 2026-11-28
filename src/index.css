@@ -1,0 +1,203 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-sand text-choco font-sans antialiased;
+    font-weight: 400;
+  }
+
+  ::selection {
+    @apply bg-choco text-cream;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-weight: 700;
+    line-height: 1.35;
+  }
+
+  input,
+  textarea,
+  select,
+  button {
+    font-family: inherit;
+  }
+
+  .num {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@layer components {
+  .shell {
+    @apply mx-auto w-full max-w-[1440px] px-4 sm:px-6 lg:px-10;
+  }
+
+  .eyebrow {
+    @apply text-[11px] font-medium uppercase tracking-[0.34em] text-choco/55;
+  }
+
+  .link-underline {
+    @apply relative inline-block after:absolute after:bottom-[-3px] after:right-0 after:h-px after:w-full after:origin-right after:scale-x-0 after:bg-current after:transition-transform after:duration-500 hover:after:origin-left hover:after:scale-x-100;
+  }
+
+  .btn-solid {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-choco px-7 py-3.5 text-sm font-medium text-cream transition-all duration-500 hover:bg-choco-900 hover:shadow-soft;
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-choco/25 px-7 py-3.5 text-sm font-medium text-choco transition-all duration-500 hover:border-choco hover:bg-choco hover:text-cream;
+  }
+
+  .btn-cream {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-cream px-7 py-3.5 text-sm font-medium text-choco transition-all duration-500 hover:bg-white;
+  }
+
+  .field {
+    @apply w-full rounded-2xl border border-choco/15 bg-white/60 px-4 py-3.5 text-sm text-choco outline-none transition-colors placeholder:text-choco/35 focus:border-choco/60 focus:bg-white;
+  }
+}
+
+@layer utilities {
+  .text-outline {
+    color: transparent;
+    -webkit-text-stroke: 1.6px rgba(246, 240, 232, 0.9);
+  }
+
+  .text-outline-dark {
+    color: transparent;
+    -webkit-text-stroke: 1.4px rgba(43, 28, 24, 0.75);
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .grain {
+    position: relative;
+  }
+
+  .grain::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.035;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+}
+
+@supports not (-webkit-text-stroke: 1px black) {
+  .text-outline {
+    color: rgba(246, 240, 232, 0.35);
+  }
+
+  .text-outline-dark {
+    color: rgba(43, 28, 24, 0.25);
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(26px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes watchIn {
+  from {
+    opacity: 0;
+    transform: translateY(34px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes floaty {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-9px);
+  }
+}
+
+.rise {
+  animation: rise 0.95s cubic-bezier(0.16, 0.7, 0.24, 1) both;
+}
+
+.watch-in {
+  animation: watchIn 1.2s cubic-bezier(0.16, 0.7, 0.24, 1) both;
+}
+
+.fade-in {
+  animation: fade 1.4s ease both;
+}
+
+.floaty {
+  animation: floaty 7s ease-in-out infinite;
+}
+
+.delay-1 {
+  animation-delay: 0.1s;
+}
+
+.delay-2 {
+  animation-delay: 0.22s;
+}
+
+.delay-3 {
+  animation-delay: 0.34s;
+}
+
+.delay-4 {
+  animation-delay: 0.46s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rise,
+  .watch-in,
+  .fade-in,
+  .floaty {
+    animation: none;
+  }
+}

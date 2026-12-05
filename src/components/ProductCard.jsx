@@ -3,34 +3,26 @@ import { toman } from '../lib/format.js'
 
 export default function ProductCard({ product }) {
   return (
-    <article className="group relative flex flex-col overflow-hidden border border-[var(--line)] bg-[#100a0d] transition-colors duration-500 hover:border-rose/40">
-      <Link to={`/product/${product.slug}`} className="relative block aspect-[3/4] overflow-hidden">
+    <article className="group flex flex-col border border-[var(--line)] transition-colors duration-500 hover:border-rose/45">
+      <Link to={`/product/${product.slug}`} className="relative block aspect-[4/5] overflow-hidden">
         <img
           src={product.images[0]}
           alt={product.name}
           loading="lazy"
-          className="h-full w-full object-cover transition-transform duration-[1400ms] ease-out group-hover:scale-[1.06]"
+          className="h-full w-full object-cover opacity-90 transition-transform duration-[1400ms] ease-out group-hover:scale-[1.04] group-hover:opacity-100"
         />
-        <span className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0B0709]/75 via-transparent to-transparent" />
         {product.badge && (
-          <span className="absolute end-4 top-4 border border-[#4b1a29] bg-[#3a1220]/90 px-3 py-[3px] text-[10.5px] text-ivory/85">
+          <span className="absolute end-3 top-3 border border-[var(--line)] bg-[#0B0709]/70 px-2.5 py-[2px] text-[10px] text-ivory/85 backdrop-blur-sm">
             {product.badge}
           </span>
         )}
       </Link>
-      <div className="flex flex-1 flex-col p-5">
-        <h3 className="title-naskh text-[19px] text-ivory/95">{product.name}</h3>
-        <p className="mt-1.5 text-[11.5px] leading-relaxed text-ivory/40">{product.ingredients}</p>
-        <div className="mt-auto pt-4">
-          <div className="flex items-center justify-between border-t border-[var(--line-soft)] pt-3.5">
-            <span className="text-[12.5px] text-pink">از {toman(product.price)}</span>
-            <Link
-              to={`/product/${product.slug}`}
-              className="text-[11px] text-ivory/50 transition-colors hover:text-pink"
-            >
-              مشاهده دسته‌گل
-            </Link>
-          </div>
+      <div className="flex flex-1 flex-col p-4">
+        <h3 className="title-naskh text-[16px] leading-[1.7] text-ivory/95">{product.name}</h3>
+        <p className="mt-1 text-[11px] leading-relaxed text-ivory/40">{product.ingredients}</p>
+        <div className="mt-auto flex items-center justify-between gap-2 pt-4">
+          <span className="text-[11.5px] text-pink">از {toman(product.price)}</span>
+          <span className="text-[10.5px] text-ivory/40 transition-colors group-hover:text-pink">مشاهده</span>
         </div>
       </div>
     </article>

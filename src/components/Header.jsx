@@ -7,7 +7,7 @@ import Logo from './Logo.jsx'
 
 const navItems = [
   { to: '/catalog', label: 'کاتالوگ' },
-  { to: '/about', label: 'درباره ما' },
+  { to: '/about', label: 'درباره استودیو' },
   { to: '/delivery', label: 'ارسال و تحویل' },
   { to: '/contact', label: 'تماس با ما' },
 ]
@@ -62,22 +62,33 @@ export default function Header() {
   return (
     <>
       <header
-        className={`fixed inset-x-0 top-0 z-40 transition-all duration-500 ${
+        className={`fixed inset-x-0 top-0 z-40 transition-colors duration-500 ${
           scrolled
             ? 'border-b border-[var(--line)] bg-[#0B0709]/95 backdrop-blur-md'
-            : 'border-b border-transparent bg-gradient-to-b from-[#0B0709]/90 via-[#0B0709]/45 to-transparent'
+            : 'border-b border-[var(--line-soft)] bg-[#0B0709]/70 backdrop-blur-[2px]'
         }`}
       >
         <div className="shell">
-          <div className="relative flex h-[68px] items-center justify-between md:h-[80px]">
-            <div className="flex items-center gap-2 text-[11px] text-ivory/35">
-              <span className="hidden h-px w-6 bg-rose/40 md:block" />
-              <span className="hidden md:inline">بوتیک گل، تهران</span>
-            </div>
+          <div className="grid h-[78px] grid-cols-[1fr_auto_1fr] items-center gap-3 md:h-[92px] md:gap-6">
+            <Logo className="justify-self-start" withFlourish />
 
-            <Logo className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2" />
+            <nav className="hidden items-center gap-8 md:flex lg:gap-12">
+              {navItems.map((item) => (
+                <NavLink
+                  key={item.to}
+                  to={item.to}
+                  className={({ isActive }) =>
+                    `whitespace-nowrap text-[12.5px] font-light transition-colors duration-300 ${
+                      isActive ? 'text-pink' : 'text-ivory/65 hover:text-ivory'
+                    }`
+                  }
+                >
+                  {item.label}
+                </NavLink>
+              ))}
+            </nav>
 
-            <div className="flex items-center justify-end gap-1">
+            <div className="flex items-center justify-self-end gap-1">
               <button
                 type="button"
                 onClick={() => setSearchOpen(true)}
@@ -108,22 +119,6 @@ export default function Header() {
               </button>
             </div>
           </div>
-
-          <nav className="hidden items-center justify-center gap-10 border-t border-[var(--line-soft)] py-3 md:flex">
-            {navItems.map((item) => (
-              <NavLink
-                key={item.to}
-                to={item.to}
-                className={({ isActive }) =>
-                  `text-[12.5px] transition-colors duration-300 ${
-                    isActive ? 'text-pink' : 'text-ivory/65 hover:text-ivory'
-                  }`
-                }
-              >
-                {item.label}
-              </NavLink>
-            ))}
-          </nav>
         </div>
       </header>
 
@@ -175,8 +170,8 @@ export default function Header() {
 
       {menuOpen && (
         <div className="fixed inset-0 z-[60] flex flex-col bg-[#0B0709] md:hidden">
-          <div className="shell flex h-[68px] items-center justify-between">
-            <span className="brand-word text-[16px] text-pink">Maison Peonia</span>
+          <div className="shell flex h-[78px] items-center justify-between">
+            <span className="brand-word text-[15px] text-pink">Maison Peonia</span>
             <button
               type="button"
               onClick={() => setMenuOpen(false)}

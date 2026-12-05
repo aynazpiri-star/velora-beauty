@@ -8,6 +8,7 @@
     --wine: #261017;
     --rose: #a66a7b;
     --pink: #c28a9a;
+    --mauve: #8d5461;
     --ivory: #e8d9d7;
     --line: rgba(166, 106, 123, 0.22);
     --line-soft: rgba(232, 217, 215, 0.08);
@@ -118,9 +119,43 @@
   }
 
   .eyebrow {
-    font-size: 12px;
+    font-size: 11.5px;
     font-weight: 400;
     color: var(--rose);
+  }
+
+  /* Editorial hero heading — calligraphic, muted burgundy, never oversized */
+  .hero-title {
+    font-family: 'Noto Nastaliq Urdu', serif;
+    font-weight: 400;
+    color: var(--mauve);
+    font-size: clamp(2.2rem, 6.1vw, 4.7rem);
+    line-height: 1.95;
+    letter-spacing: 0;
+    padding-block: 0.12em 0.28em;
+  }
+
+  /* Thin underlined text link, as in the reference hero */
+  .link-underline {
+    display: inline-block;
+    font-size: 12.5px;
+    color: rgba(232, 217, 215, 0.78);
+    border-bottom: 1px solid rgba(232, 217, 215, 0.3);
+    padding-bottom: 0.3rem;
+    transition: color 0.35s ease, border-color 0.35s ease;
+  }
+
+  .link-underline:hover {
+    color: var(--pink);
+    border-color: rgba(194, 138, 154, 0.7);
+  }
+
+  /* Cut-out floral photographs floating on the dark hero canvas */
+  .hero-flora {
+    position: absolute;
+    pointer-events: none;
+    user-select: none;
+    filter: brightness(1.2) saturate(1.05);
   }
 
   .btn {

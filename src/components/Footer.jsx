@@ -1,14 +1,16 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { api } from '../lib/api.js'
-import { Emblem } from './Logo.jsx'
+import Logo from './Logo.jsx'
 import { ClockIcon, InstagramIcon, MailIcon, PhoneIcon, PinIcon, TelegramIcon, WhatsappIcon } from './Icons.jsx'
 
 const galleryImages = [
-  { src: '/images/gallery/g1.jpg', alt: 'ترکیب گل‌های تیره در گلدان' },
+  { src: '/images/products/d2.jpg', alt: 'ترکیب گل‌های تیره در گلدان' },
+  { src: '/images/products/p1.jpg', alt: 'دسته‌گل پیونی صورتی' },
   { src: '/images/gallery/g2.jpg', alt: 'گل‌های لاله در نور کم' },
-  { src: '/images/gallery/g3.jpg', alt: 'دسته‌گل با پس‌زمینه تیره' },
-  { src: '/images/gallery/g4.jpg', alt: 'رزهای سفید روی میز' },
+  { src: '/images/products/p5.jpg', alt: 'دسته‌گل با پس‌زمینه تیره' },
+  { src: '/images/products/d7.jpg', alt: 'رزهای سفید روی میز' },
+  { src: '/images/products/p7.jpg', alt: 'ترکیب گل‌های فصلی' },
 ]
 
 const socials = [
@@ -71,18 +73,15 @@ function NewsletterForm() {
 
 export default function Footer() {
   return (
-    <footer className="mt-24 border-t border-[var(--line)]">
-      <div className="shell grid gap-12 py-16 md:grid-cols-2 lg:grid-cols-[1.1fr_0.95fr_1.15fr] lg:gap-16 lg:py-20">
+    <footer className="mt-20 border-t border-[var(--line)]">
+      <div className="shell grid gap-11 py-14 md:grid-cols-2 lg:grid-cols-[1.05fr_0.95fr_1.1fr] lg:gap-16 lg:py-16">
         <div>
-          <div className="flex items-center gap-3 text-pink">
-            <Emblem className="h-9 w-9" />
-            <span className="brand-word text-[19px]">Maison Peonia</span>
-          </div>
-          <p className="mt-6 max-w-sm text-[13px] leading-[2.1] text-ivory/55">
+          <Logo withFlourish />
+          <p className="mt-5 max-w-sm text-[12.5px] leading-[2.1] text-ivory/50">
             دنیایی از گل‌های خاص و ترکیب‌های هنرمندانه؛ جایی که هر دسته‌گل با عشق و توجه به جزئیات خلق
             می‌شود.
           </p>
-          <div className="mt-7 flex items-center gap-2.5">
+          <div className="mt-6 flex items-center gap-2.5">
             {socials.map(({ label, href, Icon }) => (
               <a
                 key={label}
@@ -99,20 +98,20 @@ export default function Footer() {
         </div>
 
         <div>
-          <h3 className="title-naskh text-lg text-ivory/90">ارتباط با ما</h3>
-          <ul className="mt-6 space-y-4 text-[12.5px] leading-relaxed text-ivory/55">
+          <h3 className="title-naskh text-[15px] text-ivory/85">ارتباط با ما</h3>
+          <ul className="mt-5 space-y-4 text-[12.5px] leading-relaxed text-ivory/55">
             <li className="flex gap-3">
               <PinIcon className="mt-1 h-4 w-4 shrink-0 text-rose" />
               <span>
-                <span className="block text-[11px] text-ivory/35">آدرس فروشگاه</span>
+                <span className="block text-[10.5px] text-ivory/35">آدرس فروشگاه</span>
                 تهران، خیابان فرشته، پلاک ۱۷، طبقه همکف
               </span>
             </li>
             <li className="flex gap-3">
               <PhoneIcon className="mt-1 h-4 w-4 shrink-0 text-rose" />
               <span>
-                <span className="block text-[11px] text-ivory/35">شماره تماس</span>
-                <a href="tel:+982122648800" className="transition-colors hover:text-pink" dir="ltr">
+                <span className="block text-[10.5px] text-ivory/35">شماره تماس</span>
+                <a href="tel:+982122648800" className="transition-colors hover:text-pink">
                   ۰۲۱ ۲۲۶۴ ۸۸۰۰
                 </a>
               </span>
@@ -120,7 +119,7 @@ export default function Footer() {
             <li className="flex gap-3">
               <MailIcon className="mt-1 h-4 w-4 shrink-0 text-rose" />
               <span>
-                <span className="block text-[11px] text-ivory/35">ایمیل</span>
+                <span className="block text-[10.5px] text-ivory/35">ایمیل</span>
                 <a href="mailto:hello@maisonpeonia.ir" className="transition-colors hover:text-pink" dir="ltr">
                   hello@maisonpeonia.ir
                 </a>
@@ -129,7 +128,7 @@ export default function Footer() {
             <li className="flex gap-3">
               <ClockIcon className="mt-1 h-4 w-4 shrink-0 text-rose" />
               <span>
-                <span className="block text-[11px] text-ivory/35">ساعات کاری</span>
+                <span className="block text-[10.5px] text-ivory/35">ساعات کاری</span>
                 همه‌روزه، ۱۰:۰۰ تا ۲۰:۰۰
               </span>
             </li>
@@ -137,24 +136,25 @@ export default function Footer() {
         </div>
 
         <div>
-          <h3 className="title-naskh text-lg text-ivory/90">همراه دنیای گل‌های ما باشید</h3>
-          <p className="mt-4 text-[13px] leading-[2.1] text-ivory/55">
+          <h3 className="title-naskh text-[15px] text-ivory/85">همراه دنیای گل‌های ما باشید</h3>
+          <p className="mt-4 text-[12.5px] leading-[2.1] text-ivory/50">
             برای اطلاع از مجموعه‌های جدید، پیشنهادهای ویژه و تازه‌ترین گل‌های فصل، عضو خبرنامه ما شوید.
           </p>
           <NewsletterForm />
         </div>
       </div>
 
-      <div className="grid grid-cols-2 gap-[2px] md:grid-cols-4">
+      {/* horizontal floral gallery strip */}
+      <div className="grid grid-cols-3 gap-[2px] md:grid-cols-6">
         {galleryImages.map((image) => (
-          <div key={image.src} className="group relative aspect-[4/3] overflow-hidden md:aspect-[3/2]">
+          <div key={image.src} className="group relative aspect-[4/5] overflow-hidden">
             <img
               src={image.src}
               alt={image.alt}
               loading="lazy"
-              className="h-full w-full object-cover opacity-70 transition-all duration-700 group-hover:scale-105 group-hover:opacity-100"
+              className="h-full w-full object-cover opacity-65 transition-all duration-700 group-hover:scale-105 group-hover:opacity-95"
             />
-            <span className="pointer-events-none absolute inset-0 bg-[#0B0709]/20 transition-opacity duration-700 group-hover:opacity-0" />
+            <span className="pointer-events-none absolute inset-0 bg-[#0B0709]/25 transition-opacity duration-700 group-hover:opacity-0" />
           </div>
         ))}
       </div>

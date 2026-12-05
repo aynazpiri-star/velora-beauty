@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import FloralDivider from '../components/FloralDivider.jsx'
-import { Emblem } from '../components/Logo.jsx'
 import ProductCard from '../components/ProductCard.jsx'
 import ServiceBanner from '../components/ServiceBanner.jsx'
 import { api } from '../lib/api.js'
@@ -9,10 +8,9 @@ import { api } from '../lib/api.js'
 function CardSkeleton() {
   return (
     <div className="flex flex-col border border-[var(--line)] bg-[#100a0d]">
-      <div className="aspect-[3/4] animate-pulse bg-[#1a1015]" />
-      <div className="space-y-3 p-5">
+      <div className="aspect-[4/5] animate-pulse bg-[#1a1015]" />
+      <div className="space-y-3 p-4">
         <div className="h-3 w-2/3 animate-pulse bg-[#1a1015]" />
-        <div className="h-2 w-full animate-pulse bg-[#150d11]" />
         <div className="h-2 w-1/2 animate-pulse bg-[#150d11]" />
       </div>
     </div>
@@ -43,100 +41,104 @@ export default function Home() {
 
   return (
     <>
-      <section className="relative flex min-h-[92vh] items-center overflow-hidden">
-        <img
-          src="/images/hero-peonies.jpg"
-          alt="گل‌های پیونی صورتی در نور کم"
-          className="absolute inset-0 h-full w-full object-cover object-[50%_38%]"
-        />
-        <div className="absolute inset-0 bg-[radial-gradient(120%_90%_at_50%_42%,rgba(11,7,9,0.9)_0%,rgba(11,7,9,0.6)_38%,rgba(11,7,9,0.92)_100%)]" />
-        <div className="absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-[#0B0709]/90 to-transparent" />
-        <div className="absolute inset-x-0 bottom-0 h-56 bg-gradient-to-t from-[#0B0709] via-[#0B0709]/70 to-transparent" />
+      {/* ——— Hero: dark canvas, floral photographs in the corners ——— */}
+      <section className="relative flex min-h-[100svh] items-center overflow-hidden bg-[#080506]">
+        <div className="pointer-events-none absolute inset-0" aria-hidden="true">
+          <div className="absolute inset-0 bg-[radial-gradient(90%_80%_at_50%_42%,#150d10_0%,#0b0709_58%,#070506_100%)]" />
 
-        <div className="shell relative z-10 flex min-h-[92vh] flex-col items-center justify-center pb-24 pt-32 text-center">
-          <p className="eyebrow reveal">بوتیک گل — تهران</p>
-          <h1 className="display-nastaliq reveal mt-4 text-[clamp(2.4rem,7vw,5rem)] text-ivory">
-            تازگی، از باغ ما
-          </h1>
-          <p className="reveal mt-5 max-w-[620px] text-[13.5px] leading-[2.2] text-ivory/65 md:text-[15px]">
-            دسته‌گل‌های خاص و ترکیب‌های فصلی، با دقت و عشق و با توجه به رنگ، فرم و حال‌وهوای هر لحظه چیده
-            می‌شوند.
-          </p>
-          <div className="reveal mt-9 flex flex-wrap items-center justify-center gap-3.5">
-            <Link to="/catalog" className="btn">
-              مشاهده کاتالوگ
-            </Link>
-            <Link to="/custom-order" className="btn btn-rose">
-              سفارش اختصاصی
-            </Link>
-          </div>
+          {/* large peony cluster bleeding off the top corner */}
+          <img
+            src="/images/hero/flora-d.webp"
+            alt=""
+            className="hero-flora -left-[16%] -top-[18%] w-[82%] md:-left-[5%] md:-top-[14%] md:w-[40%]"
+          />
+          <img
+            src="/images/hero/flora-e.webp"
+            alt=""
+            className="hero-flora -top-[16%] left-[20%] w-[52%] opacity-90 md:left-[26%] md:-top-[16%] md:w-[22%]"
+          />
+
+          {/* smaller complementary cluster, bottom corner */}
+          <img
+            src="/images/hero/flora-c.webp"
+            alt=""
+            className="hero-flora -bottom-[8%] -right-[10%] w-[60%] md:-right-[4%] md:-bottom-[7%] md:w-[30%]"
+          />
+          <img
+            src="/images/hero/flora-f.webp"
+            alt=""
+            className="hero-flora -bottom-[4%] left-[6%] w-[42%] opacity-90 md:left-[23%] md:-bottom-[3%] md:w-[18%]"
+          />
+
+          {/* keeps the middle of the canvas dark and the copy legible */}
+          <div className="absolute inset-0 bg-[radial-gradient(58%_52%_at_64%_50%,rgba(8,5,6,0.9)_0%,rgba(8,5,6,0.6)_58%,rgba(8,5,6,0)_100%)]" />
         </div>
 
-        <div className="absolute inset-x-0 bottom-7 z-10 flex flex-col items-center gap-3">
-          <span className="text-[10.5px] text-ivory/35">کاوش در مجموعه</span>
-          <span className="h-10 w-px bg-gradient-to-b from-rose/60 to-transparent" />
+        <div className="shell relative z-10 flex min-h-[100svh] items-center pt-24">
+          <div className="max-w-[580px] pb-16 pt-28 md:pb-24">
+            <h1 className="hero-title">تازگی، از باغ ما</h1>
+            <p className="mt-3 max-w-[430px] text-[13px] leading-[2.15] text-ivory/60 md:text-[13.5px]">
+              دسته‌گل‌های سفارشی و ترکیب‌های فصلی، با دقت به رنگ، فرم و حال‌وهوای هر لحظه چیده می‌شوند.
+            </p>
+            <div className="mt-9 flex flex-wrap items-center gap-x-8 gap-y-4">
+              <Link to="/catalog" className="btn">
+                مشاهده کاتالوگ
+              </Link>
+              <Link to="/custom-order" className="link-underline">
+                سفارش اختصاصی
+              </Link>
+            </div>
+          </div>
         </div>
       </section>
 
+      {/* ——— Collection: intro column + product grid ——— */}
       <section id="collections" className="shell py-20 md:py-28">
-        <div className="grid gap-10 md:grid-cols-12 md:items-end">
-          <div className="md:col-span-7">
-            <p className="eyebrow">فصل پاییز و زمستان</p>
-            <h2 className="title-naskh mt-3 text-[1.9rem] leading-[1.45] md:text-[2.75rem]">
-              مجموعه گل‌های فصل
+        <div className="grid gap-9 md:grid-cols-12 md:gap-10">
+          <div className="md:col-span-4 lg:col-span-3">
+            <p className="eyebrow">مجموعه فصل</p>
+            <h2 className="display-nastaliq mt-2 text-[1.6rem] leading-[1.95] text-ivory md:text-[2.1rem]">
+              گل‌های تازه فصل
             </h2>
-            <FloralDivider className="mt-6 text-rose/70" />
-          </div>
-          <div className="md:col-span-5 md:pb-1">
-            <p className="text-[13px] leading-[2.1] text-ivory/55 md:text-[13.5px]">
-              دسته‌گل‌ها و ترکیب‌هایی خاص از تازه‌ترین گل‌ها، با توجه به جزئیات و زیبایی هر فصل.
+            <FloralDivider className="mt-5 text-rose/60" width="w-28" />
+            <p className="mt-5 max-w-[280px] text-[12.5px] leading-[2.1] text-ivory/50">
+              دسته‌گل‌ها و ترکیب‌هایی خاص از تازه‌ترین گل‌های فصل، با توجه به جزئیات و زیبایی هر روز.
             </p>
-            <Link to="/catalog" className="btn btn-ghost mt-7">
+            <Link to="/catalog" className="link-underline mt-7">
               مشاهده همه مجموعه‌ها
             </Link>
           </div>
-        </div>
 
-        <div className="mt-12 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4 md:mt-16">
-          {loading
-            ? Array.from({ length: 4 }).map((_, index) => <CardSkeleton key={index} />)
-            : products.map((product) => <ProductCard key={product.id} product={product} />)}
-
-          {!loading && (
-            <Link
-              to="/catalog"
-              className="group flex flex-col items-center justify-center border border-[var(--line)] bg-gradient-to-b from-[#170e13] to-[#0d080a] px-8 py-12 text-center transition-colors duration-500 hover:border-rose/40"
-            >
-              <Emblem className="h-10 w-10 text-rose/60 transition-colors duration-500 group-hover:text-rose" />
-              <p className="title-naskh mt-6 text-xl text-ivory/90">همه مجموعه‌های فصل</p>
-              <p className="mt-2 text-[11.5px] text-ivory/40">دیدن کامل کاتالوگ</p>
-              <span className="mt-7 text-[11px] text-pink">مشاهده کاتالوگ ←</span>
-            </Link>
-          )}
+          <div className="md:col-span-8 lg:col-span-9">
+            <div className="grid grid-cols-2 gap-4 md:grid-cols-3 md:gap-5">
+              {loading
+                ? Array.from({ length: 3 }).map((_, index) => <CardSkeleton key={index} />)
+                : products.slice(0, 3).map((product) => <ProductCard key={product.id} product={product} />)}
+            </div>
+          </div>
         </div>
       </section>
 
-      <section className="shell pb-6 md:pb-10">
-        <div className="grid gap-5 md:grid-cols-2">
-          <ServiceBanner
-            image="/images/service-wedding.jpg"
-            alt="میز عروسی با گل و شمع"
-            eyebrow="خدمات ویژه"
-            title="گل‌آرایی مراسم عروسی"
-            text="طراحی و اجرای گل‌آرایی‌های ظریف و خاص برای زیباترین لحظات زندگی شما."
-            to="/contact"
-            cta="مشاهده خدمات"
-          />
-          <ServiceBanner
-            image="/images/service-custom.jpg"
-            alt="ترکیب گل‌های صورتی و زرشکی"
-            eyebrow="سفارش اختصاصی"
-            title="سفارش اختصاصی گل"
-            text="از سلیقه و ایده خود برای ما بگویید؛ ما یک دسته‌گل منحصربه‌فرد برای شما خلق می‌کنیم."
-            to="/custom-order"
-            cta="ثبت درخواست"
-          />
-        </div>
+      {/* ——— Two horizontal promotional banners ——— */}
+      <section className="shell space-y-4 pb-6 md:space-y-5 md:pb-10">
+        <ServiceBanner
+          image="/images/service-wedding.jpg"
+          alt="میز عروسی با گل و شمع"
+          eyebrow="خدمات ویژه"
+          title="گل‌آرایی مراسم عروسی"
+          text="طراحی و اجرای گل‌آرایی‌های ظریف و خاص برای زیباترین لحظات زندگی شما."
+          to="/contact"
+          cta="مشاهده خدمات"
+        />
+        <ServiceBanner
+          image="/images/service-custom.jpg"
+          alt="ترکیب گل‌های صورتی و زرشکی"
+          eyebrow="سفارش اختصاصی"
+          title="سفارش اختصاصی گل"
+          text="از سلیقه و ایده خود برای ما بگویید؛ ما یک دسته‌گل منحصربه‌فرد برای شما خلق می‌کنیم."
+          to="/custom-order"
+          cta="ثبت درخواست"
+        />
       </section>
     </>
   )

@@ -21,17 +21,38 @@ export function Emblem({ className = 'h-9 w-9' }) {
   )
 }
 
-export default function Logo({ className = '', stacked = true }) {
+export function Flourish({ className = '' }) {
   return (
-    <Link to="/" className={`group inline-flex flex-col items-center gap-1 ${className}`}>
-      <Emblem className="h-8 w-8 text-pink/80 transition-colors duration-500 group-hover:text-pink md:h-9 md:w-9" />
+    <svg
+      viewBox="0 0 120 10"
+      className={`h-[7px] w-[76px] ${className}`}
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="0.8"
+      aria-hidden="true"
+    >
+      <path d="M2 5h40M78 5h40" opacity="0.55" />
+      <path d="M60 1.4 63.4 5 60 8.6 56.6 5 60 1.4Z" />
+      <circle cx="49" cy="5" r="1.1" fill="currentColor" stroke="none" opacity="0.8" />
+      <circle cx="71" cy="5" r="1.1" fill="currentColor" stroke="none" opacity="0.8" />
+    </svg>
+  )
+}
+
+export default function Logo({ className = '', stacked = true, withFlourish = false }) {
+  return (
+    <Link to="/" className={`group inline-flex flex-col items-center gap-1.5 ${className}`}>
+      <Emblem className="h-7 w-7 text-pink/80 transition-colors duration-500 group-hover:text-pink md:h-8 md:w-8" />
       <span
         className={`brand-word text-pink transition-colors duration-500 group-hover:text-ivory ${
-          stacked ? 'text-[17px] md:text-[21px]' : 'text-[16px]'
+          stacked ? 'text-[13px] md:text-[15px]' : 'text-[15px]'
         }`}
       >
         Maison Peonia
       </span>
+      {withFlourish && (
+        <Flourish className="text-pink/60 transition-colors duration-500 group-hover:text-pink" />
+      )}
     </Link>
   )
 }

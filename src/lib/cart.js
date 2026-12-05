@@ -1,0 +1,2 @@
+export const FREE_SHIPPING_FROM = 500000
+export const SHIPPING_FEE = 60000

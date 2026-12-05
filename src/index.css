@@ -124,15 +124,30 @@
     color: var(--rose);
   }
 
-  /* Editorial hero heading — calligraphic, muted burgundy, never oversized */
+  /* Editorial hero heading — calligraphic, dusty rose, as in the reference */
   .hero-title {
     font-family: 'Noto Nastaliq Urdu', serif;
     font-weight: 400;
-    color: var(--mauve);
-    font-size: clamp(2.2rem, 6.1vw, 4.7rem);
-    line-height: 1.95;
+    color: #b56b78;
+    font-size: clamp(2.4rem, 6.8vw, 6.4rem);
+    line-height: 1.9;
     letter-spacing: 0;
-    padding-block: 0.12em 0.28em;
+    padding-block: 0.12em 0.3em;
+  }
+
+  .hero-lede {
+    max-width: 35rem;
+    margin-inline: auto;
+    font-size: 15px;
+    line-height: 2.5;
+    color: rgba(232, 217, 215, 0.78);
+  }
+
+  @media (min-width: 768px) {
+    .hero-lede {
+      font-size: 16px;
+      line-height: 2.45;
+    }
   }
 
   /* Thin underlined text link, as in the reference hero */
@@ -150,12 +165,34 @@
     border-color: rgba(194, 138, 154, 0.7);
   }
 
-  /* Cut-out floral photographs floating on the dark hero canvas */
+  /* Floral photographs dissolved into the dark hero canvas */
   .hero-flora {
     position: absolute;
     pointer-events: none;
     user-select: none;
-    filter: brightness(1.2) saturate(1.05);
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center;
+    filter: saturate(1.1) brightness(1.14);
+    -webkit-mask-image: radial-gradient(closest-side, #000 38%, rgba(0, 0, 0, 0.78) 68%, transparent 100%);
+    mask-image: radial-gradient(closest-side, #000 38%, rgba(0, 0, 0, 0.78) 68%, transparent 100%);
+  }
+
+  /* each cluster stays solid at the corner it bleeds from and fades toward the copy */
+  .hero-flora--tr {
+    -webkit-mask-image: radial-gradient(125% 125% at 86% 8%, #000 40%, rgba(0, 0, 0, 0.82) 64%, transparent 92%);
+    mask-image: radial-gradient(125% 125% at 86% 8%, #000 40%, rgba(0, 0, 0, 0.82) 64%, transparent 92%);
+  }
+
+  .hero-flora--bl {
+    -webkit-mask-image: radial-gradient(125% 125% at 10% 92%, #000 38%, rgba(0, 0, 0, 0.8) 62%, transparent 92%);
+    mask-image: radial-gradient(125% 125% at 10% 92%, #000 38%, rgba(0, 0, 0, 0.8) 62%, transparent 92%);
+  }
+
+  .hero-flora--rm {
+    opacity: 0.5;
+    -webkit-mask-image: radial-gradient(110% 120% at 92% 70%, #000 30%, rgba(0, 0, 0, 0.65) 62%, transparent 92%);
+    mask-image: radial-gradient(110% 120% at 92% 70%, #000 30%, rgba(0, 0, 0, 0.65) 62%, transparent 92%);
   }
 
   .btn {
@@ -210,6 +247,28 @@
   .btn:disabled {
     opacity: 0.45;
     cursor: not-allowed;
+  }
+
+  /* Hero call-to-action: the two outlined rose buttons from the reference */
+  .btn-hero {
+    min-width: 13rem;
+    padding: 1.1rem 2rem;
+    border-color: rgba(214, 156, 165, 0.5);
+    color: #d79ba4;
+    font-size: 14px;
+  }
+
+  .btn-hero:hover {
+    background: rgba(166, 106, 123, 0.18);
+    border-color: rgba(214, 156, 165, 0.85);
+    color: var(--ivory);
+  }
+
+  @media (min-width: 768px) {
+    .btn-hero {
+      min-width: 15.25rem;
+      padding-block: 1.35rem;
+    }
   }
 
   .field {

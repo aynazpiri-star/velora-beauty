@@ -2,12 +2,12 @@ import { useEffect, useState } from 'react'
 import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom'
 import { useCart } from '../context/CartContext.jsx'
 import { faNum } from '../lib/format.js'
-import { BagIcon, CloseIcon, MenuIcon, SearchIcon } from './Icons.jsx'
+import { BagIcon, ChevronDownIcon, CloseIcon, MenuIcon, SearchIcon } from './Icons.jsx'
 import Logo from './Logo.jsx'
 
 const navItems = [
-  { to: '/catalog', label: 'کاتالوگ' },
-  { to: '/about', label: 'درباره استودیو' },
+  { to: '/catalog', label: 'کاتالوگ', chevron: true },
+  { to: '/about', label: 'درباره ما' },
   { to: '/delivery', label: 'ارسال و تحویل' },
   { to: '/contact', label: 'تماس با ما' },
 ]
@@ -65,59 +65,61 @@ export default function Header() {
         className={`fixed inset-x-0 top-0 z-40 transition-colors duration-500 ${
           scrolled
             ? 'border-b border-[var(--line)] bg-[#0B0709]/95 backdrop-blur-md'
-            : 'border-b border-[var(--line-soft)] bg-[#0B0709]/70 backdrop-blur-[2px]'
+            : 'border-b border-transparent bg-transparent'
         }`}
       >
         <div className="shell">
           <div className="grid h-[78px] grid-cols-[1fr_auto_1fr] items-center gap-3 md:h-[92px] md:gap-6">
-            <Logo className="justify-self-start" withFlourish />
+            {/* icons sit at the right edge, logo at the left, as in the reference */}
+            <div className="flex items-center justify-self-start gap-1.5 md:gap-3">
+              <Link
+                to="/cart"
+                aria-label="سبد خرید"
+                className="relative p-2 text-ivory/75 transition-colors hover:text-pink"
+              >
+                <BagIcon />
+                <span className="absolute -top-0.5 end-0 flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-[#cf8b95] px-1 text-[10px] leading-none text-[#150b0e]">
+                  {faNum(count)}
+                </span>
+              </Link>
+              <button
+                type="button"
+                onClick={() => setSearchOpen(true)}
+                aria-label="جست‌وجو"
+                className="p-2 text-ivory/75 transition-colors hover:text-pink"
+              >
+                <SearchIcon />
+              </button>
+              <button
+                type="button"
+                onClick={() => setMenuOpen(true)}
+                aria-label="منو"
+                className="p-2 text-ivory/75 transition-colors hover:text-pink md:hidden"
+              >
+                <MenuIcon />
+              </button>
+            </div>
 
-            <nav className="hidden items-center gap-8 md:flex lg:gap-12">
+            <nav className="hidden items-center gap-10 md:flex lg:gap-14">
               {navItems.map((item) => (
                 <NavLink
                   key={item.to}
                   to={item.to}
                   className={({ isActive }) =>
-                    `whitespace-nowrap text-[12.5px] font-light transition-colors duration-300 ${
-                      isActive ? 'text-pink' : 'text-ivory/65 hover:text-ivory'
+                    `whitespace-nowrap text-[13px] font-light transition-colors duration-300 ${
+                      isActive ? 'text-pink' : 'text-ivory/80 hover:text-ivory'
                     }`
                   }
                 >
-                  {item.label}
+                  <span className="inline-flex items-center gap-1.5">
+                    {item.label}
+                    {item.chevron && <ChevronDownIcon className="h-3 w-3 opacity-50" />}
+                  </span>
                 </NavLink>
               ))}
             </nav>
 
-            <div className="flex items-center justify-self-end gap-1">
-              <button
-                type="button"
-                onClick={() => setSearchOpen(true)}
-                aria-label="جست‌وجو"
-                className="p-2 text-ivory/70 transition-colors hover:text-pink"
-              >
-                <SearchIcon />
-              </button>
-              <Link
-                to="/cart"
-                aria-label="سبد خرید"
-                className="relative p-2 text-ivory/70 transition-colors hover:text-pink"
-              >
-                <BagIcon />
-                {count > 0 && (
-                  <span className="absolute -top-0.5 end-0 flex h-[17px] min-w-[17px] items-center justify-center rounded-full bg-rose px-1 text-[10px] leading-none text-[#150b0e]">
-                    {faNum(count)}
-                  </span>
-                )}
-              </Link>
-              <button
-                type="button"
-                onClick={() => setMenuOpen(true)}
-                aria-label="منو"
-                className="p-2 text-ivory/70 transition-colors hover:text-pink md:hidden"
-              >
-                <MenuIcon />
-              </button>
-            </div>
+            <Logo className="justify-self-end" />
           </div>
         </div>
       </header>
@@ -171,7 +173,6 @@ export default function Header() {
       {menuOpen && (
         <div className="fixed inset-0 z-[60] flex flex-col bg-[#0B0709] md:hidden">
           <div className="shell flex h-[78px] items-center justify-between">
-            <span className="brand-word text-[15px] text-pink">Maison Peonia</span>
             <button
               type="button"
               onClick={() => setMenuOpen(false)}
@@ -180,6 +181,7 @@ export default function Header() {
             >
               <CloseIcon />
             </button>
+            <span className="brand-word text-[15px] text-pink">Maison Peonia</span>
           </div>
           <nav className="shell flex flex-1 flex-col justify-center gap-1">
             {navItems.map((item) => (

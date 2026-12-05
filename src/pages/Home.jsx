@@ -41,53 +41,45 @@ export default function Home() {
 
   return (
     <>
-      {/* ——— Hero: dark canvas, floral photographs in the corners ——— */}
-      <section className="relative flex min-h-[100svh] items-center overflow-hidden bg-[#080506]">
+      {/* ——— Hero: floral arrangement in the top-right and bottom-left corners ——— */}
+      <section className="relative flex min-h-[100svh] items-center justify-center overflow-hidden bg-[#090405]">
         <div className="pointer-events-none absolute inset-0" aria-hidden="true">
-          <div className="absolute inset-0 bg-[radial-gradient(90%_80%_at_50%_42%,#150d10_0%,#0b0709_58%,#070506_100%)]" />
+          <div className="absolute inset-0 bg-[radial-gradient(120%_100%_at_74%_16%,#1c1013_0%,#100a0c_52%,#090405_100%)]" />
 
-          {/* large peony cluster bleeding off the top corner */}
-          <img
-            src="/images/hero/flora-d.webp"
-            alt=""
-            className="hero-flora -left-[16%] -top-[18%] w-[82%] md:-left-[5%] md:-top-[14%] md:w-[40%]"
-          />
-          <img
-            src="/images/hero/flora-e.webp"
-            alt=""
-            className="hero-flora -top-[16%] left-[20%] w-[52%] opacity-90 md:left-[26%] md:-top-[16%] md:w-[22%]"
+          {/* peony arrangement filling the top-right corner */}
+          <div
+            className="hero-flora hero-flora--tr -right-[14%] -top-[2%] h-[44%] w-[88%] md:-right-[8%] md:top-[11%] md:h-[43%] md:w-[57%]"
+            style={{ backgroundImage: 'url(/images/hero/flora-d.webp)' }}
           />
 
-          {/* smaller complementary cluster, bottom corner */}
-          <img
-            src="/images/hero/flora-c.webp"
-            alt=""
-            className="hero-flora -bottom-[8%] -right-[10%] w-[60%] md:-right-[4%] md:-bottom-[7%] md:w-[30%]"
+          {/* warm dried stems along the lower right edge */}
+          <div
+            className="hero-flora hero-flora--rm hidden md:block md:-right-[5%] md:bottom-[4%] md:h-[36%] md:w-[23%]"
+            style={{ backgroundImage: 'url(/images/hero/flora-f.webp)' }}
           />
-          <img
-            src="/images/hero/flora-f.webp"
-            alt=""
-            className="hero-flora -bottom-[4%] left-[6%] w-[42%] opacity-90 md:left-[23%] md:-bottom-[3%] md:w-[18%]"
+
+          {/* complementary cluster in the bottom-left corner */}
+          <div
+            className="hero-flora hero-flora--bl -bottom-[10%] -left-[18%] h-[32%] w-[64%] md:-bottom-[6%] md:-left-[6%] md:h-[42%] md:w-[30%]"
+            style={{ backgroundImage: 'url(/images/hero/flora-c.webp)' }}
           />
 
           {/* keeps the middle of the canvas dark and the copy legible */}
-          <div className="absolute inset-0 bg-[radial-gradient(58%_52%_at_64%_50%,rgba(8,5,6,0.9)_0%,rgba(8,5,6,0.6)_58%,rgba(8,5,6,0)_100%)]" />
+          <div className="absolute inset-0 bg-[radial-gradient(50%_44%_at_50%_52%,rgba(9,4,5,0.92)_0%,rgba(9,4,5,0.55)_62%,rgba(9,4,5,0)_100%)]" />
         </div>
 
-        <div className="shell relative z-10 flex min-h-[100svh] items-center pt-24">
-          <div className="max-w-[580px] pb-16 pt-28 md:pb-24">
-            <h1 className="hero-title">تازگی، از باغ ما</h1>
-            <p className="mt-3 max-w-[430px] text-[13px] leading-[2.15] text-ivory/60 md:text-[13.5px]">
-              دسته‌گل‌های سفارشی و ترکیب‌های فصلی، با دقت به رنگ، فرم و حال‌وهوای هر لحظه چیده می‌شوند.
-            </p>
-            <div className="mt-9 flex flex-wrap items-center gap-x-8 gap-y-4">
-              <Link to="/catalog" className="btn">
-                مشاهده کاتالوگ
-              </Link>
-              <Link to="/custom-order" className="link-underline">
-                سفارش اختصاصی
-              </Link>
-            </div>
+        <div className="shell relative z-10 flex min-h-[100svh] flex-col items-center justify-center pb-12 pt-[92px] text-center md:pb-16">
+          <h1 className="hero-title">تازگی، از باغ ما</h1>
+          <p className="hero-lede mt-6">
+            دسته گلی خاص و ترکیب‌های فصلی، با دقت و عشق و با توجه به رنگ، فرم و حال‌وهوای هر لحظه چیده می‌شوند.
+          </p>
+          <div className="mt-14 flex flex-wrap items-center justify-center gap-6">
+            <Link to="/catalog" className="btn btn-hero">
+              مشاهده کاتالوگ
+            </Link>
+            <Link to="/custom-order" className="btn btn-hero">
+              سفارش اختصاصی
+            </Link>
           </div>
         </div>
       </section>

@@ -42,7 +42,6 @@ export default function App() {
           <Editorial />
           <Recommended onOpen={setActiveProduct} />
           <Moodboard />
-          <BrandCollage />
           <PromoBanner />
           <Contact />
         </div>

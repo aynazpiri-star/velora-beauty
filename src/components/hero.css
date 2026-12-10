@@ -1,0 +1,147 @@
+.hero {
+  position: relative;
+  margin-top: 12px;
+  min-height: 420px;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background: #fbdade;
+  isolation: isolate;
+}
+
+.hero-media {
+  position: absolute;
+  inset: 0;
+}
+
+.hero-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 34%;
+  animation: hero-zoom 18s ease-out forwards;
+}
+
+@keyframes hero-zoom {
+  from {
+    transform: scale(1.06);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+.hero-inner {
+  position: relative;
+  z-index: 1;
+  min-height: 420px;
+  padding: 26px 30px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.hero-copy {
+  text-align: right;
+  padding-bottom: 4px;
+}
+
+.hero-copy h1 {
+  font-size: clamp(24px, 2.4vw, 31px);
+  font-weight: 800;
+  line-height: 1.35;
+  color: #5b1527;
+  text-shadow: 0 1px 12px rgba(255, 235, 238, 0.65);
+  margin-bottom: 12px;
+}
+
+.hero-copy h1 span {
+  display: block;
+}
+
+.hero-badge {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 9px 7px 7px;
+  border-radius: 999px;
+  background: rgba(255, 244, 246, 0.55);
+  backdrop-filter: blur(7px);
+  box-shadow: 0 10px 26px rgba(110, 31, 50, 0.12);
+}
+
+.hero-badge__label {
+  font-size: 12px;
+  font-weight: 600;
+  color: #6e1f32;
+  white-space: nowrap;
+}
+
+.hero-badge__btn {
+  padding: 7px 14px;
+  font-size: 12px;
+}
+
+.hero-badge__image {
+  width: 74px;
+  height: 74px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 3px solid rgba(255, 255, 255, 0.85);
+  box-shadow: 0 6px 16px rgba(110, 31, 50, 0.18);
+  flex: none;
+}
+
+.hero-badge__image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+@media (max-width: 900px) {
+  .hero,
+  .hero-inner {
+    min-height: 400px;
+  }
+
+  .hero-inner {
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-end;
+    gap: 14px;
+    padding: 20px;
+  }
+
+  .hero-copy {
+    text-align: right;
+  }
+
+  .hero-badge {
+    align-self: flex-start;
+  }
+
+  .hero-media img {
+    object-position: center 30%;
+  }
+}
+
+@media (max-width: 560px) {
+  .hero,
+  .hero-inner {
+    min-height: 430px;
+  }
+
+  .hero-badge {
+    gap: 8px;
+    padding: 6px 8px 6px 6px;
+  }
+
+  .hero-badge__label {
+    font-size: 11px;
+  }
+
+  .hero-badge__image {
+    width: 58px;
+    height: 58px;
+  }
+}

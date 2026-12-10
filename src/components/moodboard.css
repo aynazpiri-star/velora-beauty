@@ -1,0 +1,81 @@
+.mood-card {
+  display: grid;
+  grid-template-columns: 1.9fr minmax(0, 1fr);
+  align-items: center;
+  min-height: 282px;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background: linear-gradient(120deg, #fdf5f6 0%, #fdeef1 100%);
+}
+
+.mood-collage {
+  order: -1;
+  align-self: stretch;
+  min-height: 282px;
+}
+
+.mood-collage img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: right center;
+  -webkit-mask-image: linear-gradient(to left, #000 84%, transparent 100%);
+  mask-image: linear-gradient(to left, #000 84%, transparent 100%);
+}
+
+.mood-copy {
+  padding: 28px 34px 28px 10px;
+  text-align: left;
+  color: #5e172a;
+}
+
+.mood-title {
+  font-size: clamp(26px, 2.8vw, 38px);
+  font-weight: 800;
+  line-height: 1.4;
+}
+
+.mood-sub {
+  font-size: 14px;
+  margin-top: 4px;
+  color: #6e2b3d;
+}
+
+.mood-wave {
+  width: 96px;
+  height: 14px;
+  margin: 12px 0 10px;
+  color: var(--burgundy);
+}
+
+.mood-wave path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.mood-copy svg:last-child {
+  color: #b8405c;
+}
+
+@media (max-width: 900px) {
+  .mood-card {
+    grid-template-columns: 1fr;
+  }
+
+  .mood-collage {
+    order: 0;
+    min-height: 0;
+    aspect-ratio: 3.1 / 1;
+  }
+
+  .mood-copy {
+    padding: 20px 22px 6px;
+  }
+
+  .mood-collage img {
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+}

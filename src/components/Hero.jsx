@@ -23,10 +23,7 @@ export default function Hero() {
         <span className="hero__badge-thumb">
           <img src="/images/p-oil.webp" alt="" />
         </span>
-        <span className="hero__badge-text">
-          <span className="hero__badge-brand">Lumiel</span>
-          <span className="hero__badge-name">روغن موی طلایی · ۱۰۰ میلی‌لیتر</span>
-        </span>
+        <span className="hero__badge-text">با عصاره عسل</span>
         <button
           className="hero__badge-go"
           aria-label="افزودن روغن موی طلایی به سبد"
@@ -37,9 +34,10 @@ export default function Hero() {
       </div>
 
       <div className="hero__aside">
-        <p className="hero__slogan">درخششی عسلی، تمام روز.</p>
-        <a className="btn btn--wine btn-drip" href="#shop">
-          خرید درخشش
+        <p className="hero__slogan">موهایی درخشان، روزهای آرام</p>
+        <a className="btn btn--wine" href="#shop">
+          خرید کنید
+          <ArrowLeft />
         </a>
       </div>
     </section>

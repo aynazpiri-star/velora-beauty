@@ -1,12 +1,11 @@
 import Reveal from './Reveal'
+import { Heart } from './icons'
 
 const POLAROIDS = [
-  { img: '/images/mb-model1.webp', w: 15, left: '1%', top: '24%', rot: -7, ratio: '1 / 1.18', cap: 'صبح‌های آرام' },
-  { img: '/images/mb-products.webp', w: 18, left: '14%', top: '3%', rot: 5, ratio: '1.05 / 1', cap: 'میز آرایش' },
-  { img: '/images/mb-hair.webp', w: 15, left: '40%', top: '9%', rot: -3, ratio: '1 / 1.12', cap: 'موج‌های نرم' },
-  { img: '/images/mb-model2.webp', w: 18, left: '58%', top: '8%', rot: 5, ratio: '1 / 1.06', cap: 'همیشه لومیِل' },
-  { img: '/images/col2-touch.webp', w: 16, left: '74%', top: '46%', rot: 6, ratio: '1 / 1.1', cap: 'لمس نهایی' },
-  { img: '/images/strip-model1.webp', w: 13, left: '24%', top: '60%', rot: -4, ratio: '1 / 1.2', cap: 'شست‌وشوی ملایم' },
+  { img: '/images/mb-model1.webp', w: 22, left: '0%', top: '6%', rot: -5, ratio: '1 / 1.08' },
+  { img: '/images/mb-products.webp', w: 21, left: '24%', top: '0%', rot: 4, ratio: '1 / 1.06' },
+  { img: '/images/mb-hair.webp', w: 21, left: '47%', top: '8%', rot: -3, ratio: '1 / 1.1' },
+  { img: '/images/mb-model2.webp', w: 23, left: '70%', top: '3%', rot: 5, ratio: '1 / 1.05' },
 ]
 
 export default function Moodboard() {
@@ -14,42 +13,50 @@ export default function Moodboard() {
     <section className="mood" id="inspiration">
       <div className="shell">
         <Reveal className="mood__head">
-          <h2 className="mood__title">
-            <span>the moodboard</span>
-            مودبورد ما
-          </h2>
-          <p className="mood__sub">موهای درخشان، روزهای آرام</p>
+          <h2 className="mood__title">مودبورد ما</h2>
+          <p className="mood__sub">
+            موهای درخشان، روزهای آرام
+            <svg className="mood__squiggle" viewBox="0 0 120 14" aria-hidden="true">
+              <path
+                d="M2 9c9-7 15 4 24-1s14 5 23 0 15 4 24-1 14 4 23-1"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+              />
+            </svg>
+            <Heart className="mood__heart" />
+          </p>
         </Reveal>
-      </div>
 
-      <div className="collage">
-        {POLAROIDS.map((p, i) => (
-          <figure
-            key={p.img}
-            className="polaroid"
-            style={{
-              width: `${p.w}%`,
-              left: p.left,
-              top: p.top,
-              transform: `rotate(${p.rot}deg)`,
-              zIndex: 2 + (i % 3),
-            }}
-          >
-            <img src={p.img} alt={p.cap} style={{ aspectRatio: p.ratio }} loading="lazy" />
-            <figcaption>{p.cap}</figcaption>
-          </figure>
-        ))}
+        <div className="collage">
+          {POLAROIDS.map((p, i) => (
+            <figure
+              key={p.img}
+              className="polaroid"
+              style={{
+                width: `${p.w}%`,
+                left: p.left,
+                top: p.top,
+                transform: `rotate(${p.rot}deg)`,
+                zIndex: 2 + (i % 3),
+              }}
+            >
+              <img src={p.img} alt="" style={{ aspectRatio: p.ratio }} loading="lazy" />
+            </figure>
+          ))}
 
-        <span className="tape" style={{ left: '22%', top: '2%', transform: 'rotate(-8deg)' }} />
-        <span className="tape" style={{ left: '47%', top: '8%', transform: 'rotate(6deg)' }} />
+          <span className="tape tape--yellow" style={{ left: '25%', top: '-1%', transform: 'rotate(-8deg)' }} />
+          <span className="tape tape--pink" style={{ left: '48%', top: '5%', transform: 'rotate(6deg)' }} />
+          <span className="tape tape--purple" style={{ left: '71%', top: '0%', transform: 'rotate(-5deg)' }} />
 
-        <div className="note" style={{ left: '32%', top: '43%', transform: 'rotate(-3deg)' }}>
-          حجم، پرش، عسلی
-        </div>
+          <div className="note" style={{ left: '29%', top: '4%', transform: 'rotate(-4deg)' }}>
+            big, bouncy, honey
+          </div>
 
-        <div className="paper" style={{ left: '66%', top: '42%', transform: 'rotate(3deg)', width: '18%' }}>
-          <h3>درخشش عسلی، همیشه</h3>
-          <p>lumiel haircare</p>
+          <div className="paper paper--sticker" style={{ left: '63%', top: '66%', transform: 'rotate(4deg)' }}>
+            made with honey <Heart />
+          </div>
         </div>
       </div>
     </section>

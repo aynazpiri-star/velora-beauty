@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import Reveal from './Reveal'
+import { Heart, Mail, Instagram, Phone } from './icons'
 
 function Newsletter() {
   const [email, setEmail] = useState('')
@@ -18,9 +19,7 @@ function Newsletter() {
 
   return (
     <form className="news" onSubmit={submit} noValidate>
-      <p className="news__hint">
-        به خبرنامه‌ی لومیِل بپیوند تا از محصولات تازه و تخفیف‌ها پیش از همه باخبر شوی.
-      </p>
+      <p className="news__hint">برای دریافت جدیدترین اخبار و تخفیف‌ها</p>
       <div className="news__row">
         <input
           className={`news__input ${state && !state.ok ? 'err' : ''}`}
@@ -30,7 +29,7 @@ function Newsletter() {
             setEmail(e.target.value)
             setState(null)
           }}
-          placeholder="ایمیل خود را وارد کنید"
+          placeholder="ایمیل خود را وارد کنید..."
           aria-label="ایمیل برای عضویت در خبرنامه"
           dir="ltr"
         />
@@ -48,27 +47,41 @@ export default function Contact() {
     <section className="contact" id="contact">
       <div className="shell">
         <div className="contact__head">
-          <Reveal>
+          <Reveal className="contact__info">
             <h2 className="contact__title">تماس با ما</h2>
-            <div className="contact__block">
-              <h4>ایمیل</h4>
-              <a href="mailto:hello@lumiel.com" dir="ltr">
-                hello@lumiel.com
-              </a>
+            <p className="contact__sub">
+              همیشه در کنار شما هستیم
+              <Heart />
+            </p>
+
+            <div className="contact__cols">
+              <div className="contact__block">
+                <Mail />
+                <h4>ایمیل</h4>
+                <a href="mailto:info@lumiel.com" dir="ltr">
+                  info@lumiel.com
+                </a>
+              </div>
+
+              <div className="contact__block">
+                <Instagram />
+                <h4>اینستاگرام</h4>
+                <a href="https://instagram.com" target="_blank" rel="noreferrer" dir="ltr">
+                  @lumiel.ir
+                </a>
+              </div>
+
+              <div className="contact__block">
+                <Phone />
+                <h4>تلفن</h4>
+                <a href="tel:+982112245478">۰۲۱-۱۲۲۴۵۴۷۸</a>
+              </div>
             </div>
+          </Reveal>
+
+          <Reveal className="contact__news" delay={120}>
+            <h3 className="contact__newsTitle">عضویت در خبرنامه</h3>
             <Newsletter />
-          </Reveal>
-
-          <Reveal className="contact__block" delay={100}>
-            <h4>اینستاگرام</h4>
-            <a href="https://instagram.com" target="_blank" rel="noreferrer" dir="ltr">
-              @lumiel.hair
-            </a>
-          </Reveal>
-
-          <Reveal className="contact__block" delay={180}>
-            <h4>تلفن</h4>
-            <a href="tel:+982188888888">۰۲۱ ۸۸۸۸ ۸۸۸۸</a>
           </Reveal>
         </div>
 
@@ -80,12 +93,12 @@ export default function Contact() {
         </div>
 
         <div className="contact__foot">
-          <span>© ۲۰۲۶ لومیِل هیرکر — تمام حقوق محفوظ است</span>
           <nav>
-            <a href="#shop">محصولات</a>
-            <a href="#inspiration">الهام‌بخش</a>
-            <a href="#contact">ارسال و مرجوعی</a>
+            <a href="#shop">فروشگاه</a>
+            <a href="#philosophy">درباره ما</a>
+            <a href="#contact">تماس با ما</a>
           </nav>
+          <span>© ۲۰۲۶ lumiel. تمامی حقوق محفوظ است.</span>
         </div>
       </div>
     </section>

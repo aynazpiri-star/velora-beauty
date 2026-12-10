@@ -2,7 +2,7 @@ import { useMemo, useRef, useState } from 'react'
 import { CATEGORIES, PRODUCTS } from '../data/products'
 import ProductCard from './ProductCard'
 import Reveal from './Reveal'
-import { ArrowRight, ArrowLeft, Chevron } from './icons'
+import { ArrowRight, ArrowLeft, Gift } from './icons'
 
 export default function Shop({ onOpen }) {
   const [cat, setCat] = useState('all')
@@ -36,29 +36,30 @@ export default function Shop({ onOpen }) {
               </button>
             ))}
           </div>
-          <div className="arrows">
-            <button className="arrow" onClick={() => scroll(1)} aria-label="محصولات قبلی">
-              <ArrowRight />
-            </button>
-            <button className="arrow" onClick={() => scroll(-1)} aria-label="محصولات بعدی">
-              <ArrowLeft />
-            </button>
-          </div>
         </Reveal>
-      </div>
 
-      <div className="shell">
-        <div className="track" ref={trackRef} key={cat}>
-          {list.map((p, i) => (
-            <ProductCard key={p.id} product={p} onOpen={onOpen} delay={i * 55} />
-          ))}
+        <div className="shop__rail">
+          <button className="arrow arrow--start" onClick={() => scroll(1)} aria-label="محصولات قبلی">
+            <ArrowRight />
+          </button>
+
+          <div className="track" ref={trackRef} key={cat}>
+            {list.map((p, i) => (
+              <ProductCard key={p.id} product={p} onOpen={onOpen} delay={i * 55} />
+            ))}
+          </div>
+
+          <button className="arrow arrow--end" onClick={() => scroll(-1)} aria-label="محصولات بعدی">
+            <ArrowLeft />
+          </button>
         </div>
       </div>
 
       <div className="shop__foot">
-        <a className="pill pill--dark" href="#philosophy">
-          روتین کامل <Chevron />
-        </a>
+        <span className="pill pill--dark pill--ship">
+          <Gift />
+          با خرید بالای ۵۰۰ هزار تومان ارسال رایگان
+        </span>
       </div>
     </section>
   )

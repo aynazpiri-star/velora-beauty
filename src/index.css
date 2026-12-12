@@ -1,0 +1,189 @@
+@font-face {
+  font-family: 'Vazirmatn';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('/fonts/vazirmatn-arabic.woff2') format('woff2');
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-088E, U+0890-0891, U+0897-08E1,
+    U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF,
+    U+FE70-FE74, U+FE76-FEFC;
+}
+
+@font-face {
+  font-family: 'Vazirmatn';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('/fonts/vazirmatn-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+    U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+2074, U+20AC, U+2122, U+2191,
+    U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Vazirmatn';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('/fonts/vazirmatn-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF,
+    U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020,
+    U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    @apply bg-[#EDEAE4] font-vazir text-ink antialiased;
+    font-feature-settings: 'ss01' 1;
+  }
+
+  ::selection {
+    background: #c6a87c;
+    color: #0a1622;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    text-wrap: balance;
+  }
+}
+
+@layer components {
+  .glass {
+    @apply border border-white/20 bg-white/10 backdrop-blur-2xl;
+  }
+
+  .glass-soft {
+    @apply border border-white/15 bg-white/[0.07] backdrop-blur-xl;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-white px-7 py-3.5 text-[13px] font-semibold text-ink shadow-float transition duration-300 hover:-translate-y-0.5 hover:bg-cream-50 hover:shadow-[0_30px_60px_-30px_rgba(0,0,0,.5)] active:translate-y-0;
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-white/25 px-7 py-3.5 text-[13px] font-medium text-white/85 transition duration-300 hover:-translate-y-0.5 hover:border-white/45 hover:bg-white/10 hover:text-white;
+  }
+
+  .btn-dark {
+    @apply inline-flex items-center justify-center gap-2.5 rounded-full bg-ink px-6 py-3.5 text-[13px] font-medium text-white transition duration-300 hover:-translate-y-0.5 hover:bg-navy-700 hover:shadow-float;
+  }
+
+  .section-index {
+    @apply flex items-center gap-3 text-[10px] font-medium tracking-[0.32em] text-ink/40;
+  }
+}
+
+@layer utilities {
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .hero-photo {
+    -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 40%);
+    mask-image: linear-gradient(to right, transparent 0%, #000 40%);
+  }
+
+  .clinic-photo {
+    -webkit-mask-image: linear-gradient(
+      to right,
+      transparent 0%,
+      #000 22%,
+      #000 78%,
+      transparent 100%
+    );
+    mask-image: linear-gradient(
+      to right,
+      transparent 0%,
+      #000 22%,
+      #000 78%,
+      transparent 100%
+    );
+  }
+
+  .text-shadow-soft {
+    text-shadow: 0 2px 24px rgba(4, 12, 20, 0.55);
+  }
+
+  /* Hero veils: keep the copy legible over the photograph */
+  .hero-veil {
+    background: linear-gradient(
+      180deg,
+      rgba(8, 19, 29, 0.45) 0%,
+      rgba(8, 19, 29, 0.1) 24%,
+      rgba(8, 19, 29, 0.55) 66%,
+      #08131d 100%
+    );
+  }
+
+  .hero-veil-h {
+    background: linear-gradient(
+      90deg,
+      #08131d 0%,
+      rgba(8, 19, 29, 0.96) 18%,
+      rgba(8, 19, 29, 0.72) 38%,
+      rgba(8, 19, 29, 0.18) 58%,
+      rgba(8, 19, 29, 0) 72%
+    );
+  }
+}
+
+@media (max-width: 1023px) {
+  .hero-photo {
+    -webkit-mask-image: linear-gradient(
+      to bottom,
+      #000 30%,
+      rgba(0, 0, 0, 0.45) 72%,
+      transparent 100%
+    );
+    mask-image: linear-gradient(
+      to bottom,
+      #000 30%,
+      rgba(0, 0, 0, 0.45) 72%,
+      transparent 100%
+    );
+  }
+
+  .clinic-photo {
+    -webkit-mask-image: linear-gradient(
+      to bottom,
+      #000 0%,
+      rgba(0, 0, 0, 0.5) 75%,
+      transparent 100%
+    );
+    mask-image: linear-gradient(
+      to bottom,
+      #000 0%,
+      rgba(0, 0, 0, 0.5) 75%,
+      transparent 100%
+    );
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
